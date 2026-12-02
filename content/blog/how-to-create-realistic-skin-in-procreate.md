@@ -4,7 +4,7 @@ seo_title: How to Paint Realistic Skin in Procreate: 8 Steps
 slug: how-to-create-realistic-skin-in-procreate
 description: Paint skin in Procreate with eight steps for values, undertones, blending and texture. Built-in brushes work; specialist tools are optional.
 date: 2026-09-14
-modified: 2026-11-08
+modified: 2026-11-10
 lead_before_hero: true
 category: Tutorials
 howto: true
@@ -104,6 +104,16 @@ For more ways to compare Smudge with painting over an edge, see the [blending br
 - Blending every brush edge until the planes disappear.
 - Applying a texture stamp at the same opacity everywhere.
 - Rendering the face while the construction is still incorrect.
+
+## Optional brush choices
+
+The steps above work with Procreate’s built-in brushes; a paid set is optional. If you want dedicated tools, compare these options:
+
+- **Focused skin tools:** [Portrait Skin Brushes for Procreate](/products/portrait-skin-brushes-procreate/) is a 19-brush set for skin texture, blending and portrait details.
+- **Separate portrait workflow kit:** The [Portrait Mastery Kit: 46 Procreate Brushes](/products/portrait-mastery-kit-46-brushes/) covers seven portrait tasks and includes four paper textures; it is not part of the four-kit bundle.
+- **Broader portrait bundle:** The [Ultimate Portrait Mastery Bundle](/products/ultimate-portrait-mastery-bundle/) lists a 19-brush Professional Skin Texture Kit, 43 line-art and sketch brushes, 160 hairstyle stamps, and 30 glitter brushes (252+ assets across four kits).
+
+The bundle includes a skin kit. Compare its contents before buying both; choose the broader option only if you will use the additional line-art, hair and glitter tools.
 
 {{products}}
 

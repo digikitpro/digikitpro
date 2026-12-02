@@ -395,6 +395,9 @@ def main():
     check(article_seo_title({"title": "Long title: supporting detail that can be omitted", "seo_title": "A helpful short title"}) == "A helpful short title | DigiKitPro", "manual search title override failed")
     hair = pages[(ROOT / "blog/how-to-paint-realistic-hair-in-procreate/index.html").resolve()]
     check(hair.titles == ["How to Paint Realistic Hair in Procreate | DigiKitPro"], "hair article search title regressed")
+    canvas = pages[(ROOT / "blog/procreate-canvas-size-dpi-guide/index.html").resolve()]
+    check(canvas.titles == ["Best Procreate Canvas Size & DPI: Pixel Chart | DigiKitPro"],
+          "canvas guide search title should foreground the query and the practical pixel chart")
 
     # Catch stale generated pages after an editor changes source metadata.
     catalog = json.loads((ROOT / "data/products.json").read_text(encoding="utf-8"))

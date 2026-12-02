@@ -227,7 +227,7 @@ def build_home():
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Hand-tested Procreate brush kits · From $5 · 4 Free Downloads</p>
+        <p class="eyebrow">Workflow-focused Procreate brush kits · From $5 · 4 Free Downloads</p>
         <h1>Paint Realistic Skin, Clean Line Art &amp; Textures in <em>Procreate</em></h1>
         <p class="hero-sub">Focused $5–$10 Procreate brush packs organized by workflow — 19 skin texture brushes, 43 line-art &amp; sketch tools, 80 organic watercolor brushes and 4 festive Christmas sets, plus 4 free starter downloads and free iPad canvas calculators.</p>
         <div class="hero-ctas">
@@ -260,10 +260,10 @@ def build_home():
   <section class="section" id="popular" aria-labelledby="pop-title">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Most-chosen $5–$8 Procreate kits</p><h2 id="pop-title">Start With a Focused Brush Kit</h2></div>
+        <div><p class="eyebrow">Featured $5–$8 Procreate kits</p><h2 id="pop-title">Start With a Focused Brush Kit</h2></div>
         <a class="text-link" href="products.html">Browse all {len(PRODUCTS)} products →</a>
       </div>
-      <p class="sec-note muted">Our most popular single-workflow Procreate sets: 19 skin texture &amp; pore brushes ($5), 43 line-art &amp; sketch brushes ($5), 80 organic watercolor brushes ($5) and the 46-brush Portrait Mastery Kit ($8).</p>
+      <p class="sec-note muted">Explore focused single-workflow Procreate sets: 19 skin texture &amp; pore brushes ($5), 43 line-art &amp; sketch brushes ($5), 80 organic watercolor brushes ($5) and the 46-brush Portrait Mastery Kit ($8).</p>
       {product_grid(popular, 0, classes="grid cards cards-4", dual_buy=True)}
     </div>
   </section>
