@@ -73,6 +73,9 @@ jobs:
           PARTNER_SIGNUP_URL: ${{ vars.PARTNER_SIGNUP_URL }}
         run: python3 tools/build.py
 
+      - name: Check customer-facing copy punctuation
+        run: python3 tools/qa_customer_copy.py
+
       - name: Check generated search markup and sitemaps
         env:
           SITE_URL: https://digikitpro.shop

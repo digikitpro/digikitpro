@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════
-   DigiKitPro — motion layer (js/motion.js)
+   DigiKitPro – motion layer (js/motion.js)
    ----------------------------------------------------------------------
    The site's look is finished; this file only makes it FEEL alive.
 
@@ -48,7 +48,7 @@
   function addTask(fn) { tasks.push(fn); fn(window.pageYOffset || 0); }
 
   /* ══════════════════════════════════════════════════════════════════
-     1. SCROLL REVEAL — headings first, then cards in sequence
+     1. SCROLL REVEAL – headings first, then cards in sequence
      ══════════════════════════════════════════════════════════════════ */
   var REVEAL_SELECTORS = [
     ".sec-head", ".sec-note", ".trend-label", ".trend-pills", ".cat-marquee",
@@ -92,7 +92,7 @@
   function show(el) { if (el) el.classList.add("rv-in"); }
 
   /* ══════════════════════════════════════════════════════════════════
-     2. HERO — entrance on load, ambient float (CSS), cursor parallax
+     2. HERO – entrance on load, ambient float (CSS), cursor parallax
      ══════════════════════════════════════════════════════════════════ */
   function initHero() {
     var hero = $(".hero");
@@ -103,7 +103,7 @@
   }
 
   /* ══════════════════════════════════════════════════════════════════
-     3. SCROLL PARALLAX — tiny depth on hero artwork + flagship media
+     3. SCROLL PARALLAX – tiny depth on hero artwork + flagship media
      ══════════════════════════════════════════════════════════════════ */
   function initParallax() {
     if (REDUCED || MOBILE) return;
@@ -124,7 +124,7 @@
   }
 
   /* ══════════════════════════════════════════════════════════════════
-     4. BEFORE / AFTER SLIDER — the result, sold in one drag
+     4. BEFORE / AFTER SLIDER – the result, sold in one drag
         Pointer + touch + keyboard (role=slider). Auto-plays once, on the
         first scroll into view, then belongs to the visitor.
      ══════════════════════════════════════════════════════════════════ */
@@ -162,7 +162,7 @@
       track("ba_slider_use", { page: PAGE_HOME ? "home" : "other" });
     }
 
-    /* — pointer drag (mouse, pen, touch) — */
+    /* – pointer drag (mouse, pen, touch) – */
     stage.addEventListener("pointerdown", function (e) {
       if (e.button != null && e.button !== 0) return;
       dragging = true;
@@ -191,7 +191,7 @@
       setAnimated(fromEvent(e));
     });
 
-    /* — keyboard: the divider is a real slider — */
+    /* – keyboard: the divider is a real slider – */
     if (divider) {
       divider.addEventListener("keydown", function (e) {
         var step = e.shiftKey ? 10 : 4, p = pos;
@@ -207,14 +207,14 @@
       });
     }
 
-    /* — reveal-in: start flat, sweep to finished once, then hand over — */
+    /* – reveal-in: start flat, sweep to finished once, then hand over – */
     // Start at the midpoint. The comparison moves only when a visitor
     // chooses to drag, tap or use the keyboard; it does not auto-play.
     set(50);
   }
 
   /* ══════════════════════════════════════════════════════════════════
-     5. STICKY SMART CTA — only after the hero, never over the footer
+     5. STICKY SMART CTA – only after the hero, never over the footer
      ══════════════════════════════════════════════════════════════════ */
   function initStickyCta() {
     if ($(".sticky-cta")) return;
@@ -258,7 +258,7 @@
   }
 
   /* ══════════════════════════════════════════════════════════════════
-     6. SCROLL PROGRESS — a 2 px thread so the page feels finite
+     6. SCROLL PROGRESS – a 2 px thread so the page feels finite
      ══════════════════════════════════════════════════════════════════ */
   function initProgress() {
     var bar = document.createElement("div");
@@ -278,7 +278,7 @@
   }
 
   /* ══════════════════════════════════════════════════════════════════
-     7. BUNDLE DEPTH — the composition reacts a few pixels to the cursor
+     7. BUNDLE DEPTH – the composition reacts a few pixels to the cursor
      ══════════════════════════════════════════════════════════════════ */
   function initBundleDepth() {
     if (REDUCED || MOBILE) return;

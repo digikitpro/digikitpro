@@ -60,6 +60,26 @@ async function makeContext(opts = {}, privacy = '') {
 async function events(page) {
   return page.evaluate(() => (window.dataLayer || []).map(v => Array.from(v)).filter(v => v[0] === 'event'));
 }
+async function testHomepageProductRoute() {
+  console.log('\n── Homepage to paid product route ──');
+  const { ctx } = await makeContext();
+  const page = await ctx.newPage();
+  await page.goto(BASE + '/');
+  const cta = page.locator('.hero-ctas a[data-dkp-event="homepage_product_detail_click"]');
+  const href = await cta.getAttribute('href');
+  ok('homepage offers a direct path to the $5 portrait skin kit',
+     href === 'products/portrait-skin-brushes-procreate/' &&
+     (await cta.textContent()).includes('$5'));
+  await cta.evaluate(el => el.addEventListener('click', event => event.preventDefault(), { once: true }));
+  await cta.click();
+  const event = (await events(page)).find(row => row[1] === 'homepage_product_detail_click');
+  ok('direct product route records its destination and hero source',
+     !!event && event[2].product_id === 'portrait-skin-brushes-procreate' && event[2].surface === 'hero', JSON.stringify(event));
+  await page.goto(new URL(href, BASE + '/').href);
+  ok('direct hero destination resolves to the product detail page',
+     new URL(page.url()).pathname === '/products/portrait-skin-brushes-procreate/');
+  await ctx.close();
+}
 async function testHeaderAndLayout() {
   console.log('\n── Responsive header and key page layout ──');
   const { ctx } = await makeContext();
@@ -125,6 +145,7 @@ async function testProductDecisionPath() {
       const buy = document.querySelector('.buy-panel .btn');
       const preview = document.querySelector('.pdp-cover-peek');
       const image = preview?.querySelector('img');
+      const offerFacts = document.querySelector('.buy-panel .pdp-offer-facts');
       const rect = buy?.getBoundingClientRect();
       const headerBottom = document.querySelector('.site-header').getBoundingClientRect().bottom;
       const inView = el => {
@@ -137,13 +158,18 @@ async function testProductDecisionPath() {
         buyBottom: rect?.bottom, buyTop: rect?.top,
         previewVisible: inView(preview),
         imageLoaded: !!image?.complete && image.naturalWidth > 0,
+        offerFactsVisible: !!offerFacts?.getClientRects().length && !!offerFacts.textContent.trim(),
         targetsExist: quickLinks.length > 0 && quickLinks.every(a => !!document.getElementById(a.hash.slice(1))),
       };
     });
     if (response.status() !== 200 || !state.titleVisible || state.overflow || !state.previewVisible || !state.imageLoaded ||
-        !state.targetsExist || !(state.buyTop >= 0 && state.buyBottom <= 844)) bad.push(`${product.slug}: ${JSON.stringify(state)}`);
+        !state.offerFactsVisible || !state.targetsExist || !(state.buyTop >= 0 && state.buyBottom <= 844)) bad.push(`${product.slug}: ${JSON.stringify(state)}`);
   }
   ok(`all ${catalog.length} product pages show their offer and a cover within 320×844 without overflow`, bad.length === 0, bad.slice(0, 5).join(' | '));
+  await page.goto(BASE + '/products/portrait-skin-brushes-procreate/', { waitUntil: 'load' });
+  const facts = (await page.locator('.buy-panel .pdp-offer-facts').innerText()).toLowerCase();
+  ok('skin kit states its contents, file format and ZIP size beside the offer',
+     ['19 professional brushes', '.brushset (procreate)', 'zip (77mb)'].every(text => facts.includes(text)), facts);
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(BASE + '/products/portrait-mastery-kit-46-brushes/', { waitUntil: 'load' });
@@ -651,6 +677,7 @@ async function testPrivacy() {
   await opt.ctx.close();
 }
 try {
+  await testHomepageProductRoute();
   await testHeaderAndLayout();
   await testProductDecisionPath();
   await testGallery();

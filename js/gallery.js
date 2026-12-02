@@ -1,11 +1,11 @@
 /* ══════════════════════════════════════════════════════════════════════
-   DigiKitPro — product image gallery (js/gallery.js)
+   DigiKitPro – product image gallery (js/gallery.js)
    ----------------------------------------------------------------------
    THE BUG THIS FIXES
    Product pages used to swap the big image by writing `img.src` alone.
    The main <img> also carried a `srcset` built from image #1 (card crop
    + cover), and in the HTML image-selection algorithm a matching srcset
-   candidate ALWAYS wins over the src attribute — so every click updated
+   candidate ALWAYS wins over the src attribute – so every click updated
    the attribute while the browser kept painting image #1. The thumbnails
    looked dead. On top of that the swap waited on a hidden preloader's
    `onload` with no `onerror` and no timeout, so any hiccup there meant
@@ -15,7 +15,7 @@
    This module therefore owns the WHOLE source set: srcset, sizes, src,
    width, height and alt are always rewritten together, from the
    thumbnail's own `data-full-image`. The card crop is only ever used for
-   the small tile — an enlarged thumbnail is never passed off as the main
+   the small tile – an enlarged thumbnail is never passed off as the main
    image when the full-size file exists.
 
    RULES IT KEEPS
@@ -119,7 +119,7 @@
 
     /* Items come from the DOM, so a product with 1 image and a product with
        9 are the same code path. A tile with no full-size reference shows its
-       own file (its href, then its img src) — never another item's picture. */
+       own file (its href, then its img src) – never another item's picture. */
     var items = [];
     for (var i = 0; i < thumbEls.length; i++) {
       var el = thumbEls[i];
@@ -247,7 +247,7 @@
         else { t.classList.remove("active"); t.removeAttribute("aria-current"); }
       }
 
-      /* 2. the main image — skipped when it already shows this exact file, so
+      /* 2. the main image – skipped when it already shows this exact file, so
          the first paint on load never re-downloads or flickers. If an older
          cached js/main.js writes `src` behind our back, our srcset travels
          with it and still wins, so the picture never drifts. */
@@ -270,7 +270,7 @@
       current = index;
       gallery.setAttribute("data-current-index", String(index));
       if (counter) counter.textContent = (index + 1) + " / " + total;
-      /* The frame is activatable, so it needs an accessible name — and that
+      /* The frame is activatable, so it needs an accessible name – and that
          name has to keep describing the artwork, not only the button act. */
       mainImage.setAttribute("aria-label",
         (many ? "Product image " + (index + 1) + " of " + total + ", open full size: " : "Open full size: ")
@@ -286,8 +286,8 @@
 
     /* 3. a failed swap puts back what the visitor was looking at: no broken
        image frame, no placeholder, nothing else on the page disturbed. Two
-       independent signals watch the same swap — the frame's own error event
-       and a side probe — so the rollback never depends on one of them
+       independent signals watch the same swap – the frame's own error event
+       and a side probe – so the rollback never depends on one of them
        arriving. Either one, first come. */
     function failBack() {
       if (!pending) return;
@@ -320,7 +320,7 @@
     }
 
     /* Keep the chosen tile inside the strip WITHOUT moving the page: the
-       container is scrolled by hand — scrollIntoView would drag the window
+       container is scrolled by hand – scrollIntoView would drag the window
        along with it, and the visitor would lose their place. */
     function keepTileInView(index) {
       var item = items[index];
@@ -381,8 +381,8 @@
     });
 
     /* ── swipe (touch) ──────────────────────────────────────────────────────
-       A deliberate horizontal flick changes the image. Everything else — a
-       tap, a vertical scroll, a long press — is left exactly as the browser
+       A deliberate horizontal flick changes the image. Everything else – a
+       tap, a vertical scroll, a long press – is left exactly as the browser
        would handle it, so tapping tiles and scrolling the page keep working. */
     function attachSwipe(el, onFlick) {
       if (!el) return;
@@ -502,7 +502,7 @@
     }
 
     /* The main frame becomes a real button for keyboard and screen-reader
-       users; it looks identical — the CSS still draws a plain picture. */
+       users; it looks identical – the CSS still draws a plain picture. */
     mainImage.setAttribute("tabindex", "0");
     mainImage.setAttribute("role", "button");
     mainImage.setAttribute("data-gallery-zoom", "");

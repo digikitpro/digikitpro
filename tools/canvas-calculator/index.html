@@ -74,7 +74,7 @@
     document.head.appendChild(tag);
   })();
   </script>
-  <!-- Google Tag Manager — loaded under the same host + opt-out guard as GA. -->
+  <!-- Google Tag Manager – loaded under the same host + opt-out guard as GA. -->
   <script>
   (function(){
     var canonicalHost = "digikitpro.shop";
@@ -140,14 +140,14 @@
   <link rel="dns-prefetch" href="https://translate.google.com">
   <link rel="preload" href="../../assets/fonts/playfairdisplay-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/manrope-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../css/style.css?v=fa29d48be786f36719670049f30a6775">
+  <link rel="stylesheet" href="../../css/style.css?v=6ac57bb7c8ed574fbfd929a4102f865c">
   <noscript><style>.header-actions [data-search-open],.header-actions .lang-wrap,.header-actions [data-menu-toggle]{display:none}</style></noscript>
   <link rel="alternate" type="application/rss+xml" title="DigiKitPro Blog RSS feed" href="../../feed.xml">
  <script>window.DKP={store:'https://payhip.com/digikitpro',email:'',analytics:true,feedbackEndpoint:'',page:{"type": "tool", "slug": "canvas-calculator", "name": "Procreate Canvas Size & DPI Calculator"}};</script>
   <script src="../../js/search-index.js" defer></script>
-  <script src="../../js/main.js?v=33a4a6e4ad79" defer></script>
-  <script src="../../js/motion.js?v=8cbcc28f8c25" defer></script>
-  <script src="../../js/analytics.js?v=610c164ea071" defer></script>
+  <script src="../../js/main.js?v=ea8d1a38e4af" defer></script>
+  <script src="../../js/motion.js?v=377b88b151cc" defer></script>
+  <script src="../../js/analytics.js?v=84697e00afbf" defer></script>
   <script src="../../js/translate.js?v=8877305ddd24" defer></script>
  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://digikitpro.shop/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://digikitpro.shop/tools/"}, {"@type": "ListItem", "position": 3, "name": "Procreate Canvas Size & DPI Calculator", "item": "https://digikitpro.shop/tools/canvas-calculator/"}]}</script>
  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Procreate Canvas Size & DPI Calculator", "description": "Convert Procreate canvas dimensions between pixels and print sizes. Estimate uncompressed layer size and compare illustrative layer counts.", "url": "https://digikitpro.shop/tools/canvas-calculator/", "applicationCategory": "DesignApplication", "operatingSystem": "iOS, iPadOS, Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Convert width, height, unit and DPI to pixels", "Print size in inches and centimeters", "Uncompressed 8-bit RGBA pixel data per layer (estimate)", "Illustrative layer estimates for three assumed memory budgets", "Presets for Instagram, A4, A3, Letter, 4K, Portrait HD"], "publisher": {"@id": "https://digikitpro.shop/#org"}, "author": {"@id": "https://digikitpro.shop/#org"}, "inLanguage": "en"}</script>
@@ -327,7 +327,7 @@
         <div class="aside-card">
           <p class="eyebrow">Free brushes</p>
           <h3>Try before you buy</h3>
-          <p class="muted">Free packs install like paid ones — perfect to test your canvas size.</p>
+          <p class="muted">Free packs install like paid ones – perfect to test your canvas size.</p>
           <a class="btn btn-line btn-sm" href="../../freebies.html">Browse free brushes</a>
         </div>
       </aside>
@@ -337,13 +337,13 @@
   <section class="section section-alt"><div class="wrap narrow prose">
     <h2>What canvas size should I use in Procreate?</h2>
     <p>There is no single best size. For screen work, start with the pixel dimensions required by the destination; DPI metadata does not change a fixed pixel canvas. For print, 300 DPI is a common starting point: at that resolution A4 is about 2480×3508 px, A3 is 3508×4961 px and US Letter is 2550×3300 px. Confirm the print dimensions and resolution with your printer.</p>
-    <h3>Instagram, A4, A3, Letter, 4K, Portrait HD — when to use what</h3>
+    <h3>Instagram, A4, A3, Letter, 4K, Portrait HD – when to use what</h3>
     <ul>
       <li><strong>Instagram Square (1080×1080):</strong> a square starting format for feed posts.</li>
       <li><strong>Instagram Portrait (1080×1350):</strong> a vertical starting format for feed posts.</li>
       <li><strong>Instagram Story / Reels cover (1080×1920):</strong> full-screen vertical, 72 DPI.</li>
-      <li><strong>A4 at 300 DPI (2480×3508):</strong> prints, zines, client proofs — 8.27×11.69 in.</li>
-      <li><strong>A3 at 300 DPI (3508×4961):</strong> posters, large prints — 11.69×16.54 in.</li>
+      <li><strong>A4 at 300 DPI (2480×3508):</strong> prints, zines, client proofs – 8.27×11.69 in.</li>
+      <li><strong>A3 at 300 DPI (3508×4961):</strong> posters, large prints – 11.69×16.54 in.</li>
       <li><strong>Letter at 300 DPI (2550×3300):</strong> US prints, comics, 8.5×11 in.</li>
       <li><strong>4K (3840×2160):</strong> wallpapers, YouTube thumbnails, Twitch, 72–150 DPI.</li>
       <li><strong>Portrait HD (3000×4000):</strong> detailed portraits that may print, 300 DPI, balanced layers.</li>
@@ -444,7 +444,7 @@
     const unit = unitEl.value;
     const outputs = [outPx, outMp, outIn, outCm, outFs, outL4, outL6, outL8];
     if (![w, h, dpi].every(Number.isFinite) || w <= 0 || h <= 0 || dpi <= 0) {
-      outputs.forEach(el => { el.textContent = '—'; });
+      outputs.forEach(el => { el.textContent = '–'; });
       return;
     }
     // Convert the requested dimensions without silently clipping them; the
@@ -452,7 +452,7 @@
     let pxW = Math.max(1, Math.round(toPixels(w, unit, dpi)));
     let pxH = Math.max(1, Math.round(toPixels(h, unit, dpi)));
     if (!Number.isSafeInteger(pxW) || !Number.isSafeInteger(pxH) || !Number.isSafeInteger(pxW * pxH * 4)) {
-      outputs.forEach(el => { el.textContent = '—'; });
+      outputs.forEach(el => { el.textContent = '–'; });
       return;
     }
     let mp = (pxW*pxH)/1e6;

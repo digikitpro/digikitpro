@@ -210,7 +210,7 @@
  // itself, so nav, search, filters, forms and the Pin/checkout links above
  // and below stay exactly as they were.
  // Why it moved: the swap used to write `img.src` alone, and the main <img>
- // carries a srcset built from image #1 — a matching srcset candidate always
+ // carries a srcset built from image #1 – a matching srcset candidate always
  // wins over src, so every thumbnail click changed the attribute and the
  // browser kept painting the first picture. js/gallery.js rewrites srcset,
  // sizes, src, width, height and alt together, and adds prev/next, keyboard,
@@ -316,7 +316,7 @@
     tools/pages_product.py server-renders the interiors as a stacked list, so
     with JS off (and for crawlers) all five pages stay on the page. Adding
     `.is-js` here is what collapses the stack into one page at a time and shows
-    the controls — never a control that does nothing.
+    the controls – never a control that does nothing.
     Drives: prev/next, dots, thumbs, ArrowLeft/ArrowRight/Home/End, touch swipe
     and mouse drag, with a rubber-band at both ends. */
  (function () {
@@ -348,7 +348,7 @@
  root.setAttribute("tabindex", "0");
  root.setAttribute("role", "region");
  root.setAttribute("aria-roledescription", "carousel");
- root.setAttribute("aria-label", "Look Inside the Masterclass — interior pages, swipe or use arrow keys");
+ root.setAttribute("aria-label", "Look Inside the Masterclass – interior pages, swipe or use arrow keys");
 
  function measure() { width = viewport.clientWidth || track.clientWidth || 1; }
 

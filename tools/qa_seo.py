@@ -35,6 +35,11 @@ def check(condition, message):
         errors.append(message)
 
 
+def site_copy(value):
+    """Mirror core.write()'s public-copy em-dash normalization for expectations."""
+    return re.sub(r"—|&mdash;|&#0*8212;|&#x0*2014;", "–", value, flags=re.I)
+
+
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -433,10 +438,10 @@ def main():
         check(page is not None, f"{slug}: missing generated article")
         if page is None:
             continue
-        check(page.titles == [article_seo_title(article)], f"{slug}: title differs from article source")
-        check(page.meta["description"] == [article["description"]], f"{slug}: description differs from article source")
+        check(page.titles == [site_copy(article_seo_title(article))], f"{slug}: title differs from article source")
+        check(page.meta["description"] == [site_copy(article["description"])], f"{slug}: description differs from article source")
         if _truthy(article.get("lead_before_hero")):
-            first = md_to_html(article["body"].strip()).split("\n", 1)[0]
+            first = site_copy(md_to_html(article["body"].strip()).split("\n", 1)[0])
             markup = path.read_text(encoding="utf-8")
             lead_pos = markup.find('<div class="prose article-lead">')
             hero_pos = markup.find('<figure class="article-hero ')

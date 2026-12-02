@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════
-   DigiKitPro — "What stopped you from choosing a brush today?"
+   DigiKitPro – "What stopped you from choosing a brush today?"
    ---------------------------------------------------------------------
    The cheapest qualitative signal available to this business. If the
    answers cluster on "Not sure which brush I need", the Brush Finder is
@@ -10,14 +10,14 @@
    • Never a modal. Never blocks a CTA. Never appears on the homepage.
    • Only on product pages and the catalog, only after real engagement
      (≥60% scrolled AND ≥25 seconds on page) and only if the visitor has
-     NOT already clicked a buy link — people who are buying are left alone.
+     NOT already clicked a buy link – people who are buying are left alone.
    • Once per visit; if dismissed, never shown again on that device.
    • One question, six answers, an "other" free-text box that is optional
      and never required.
    • Every answer produces something USEFUL for the visitor (a relevant
      next link), so it is help, not interrogation.
    • Sends a `feedback_reason` analytics event. Optionally POSTs to
-     window.DKP.feedbackEndpoint — empty by default, so nothing is sent
+     window.DKP.feedbackEndpoint – empty by default, so nothing is sent
      anywhere until the owner wires it up. No fake backend.
    ══════════════════════════════════════════════════════════════════════ */
 (function () {
@@ -46,12 +46,12 @@
   if (ls(DISMISS_KEY) || ss(SHOWN_KEY)) return;
 
   var REASONS = [
-    { id: "browsing",     label: "I was just browsing",              reply: "No problem. The free packs are genuinely free — no email required to look.", link: "freebies.html", linkLabel: "Browse the free brushes" },
-    { id: "price",        label: "Too expensive",                    reply: "Fair. Start with the free collection, or compare bundles against single packs — the arithmetic is on the page.", link: "bundles.html", linkLabel: "Compare bundle value" },
-    { id: "unsure",       label: "Not sure which brush I need",      reply: "Good question — the choosing guide walks through it honestly: what each kind of pack is for, and what is not worth buying.", link: "blog/how-to-choose-procreate-brushes/", linkLabel: "How to choose brushes" },
+    { id: "browsing",     label: "I was just browsing",              reply: "No problem. The free packs are genuinely free – no email required to look.", link: "freebies.html", linkLabel: "Browse the free brushes" },
+    { id: "price",        label: "Too expensive",                    reply: "Fair. Start with the free collection, or compare bundles against single packs – the arithmetic is on the page.", link: "bundles.html", linkLabel: "Compare bundle value" },
+    { id: "unsure",       label: "Not sure which brush I need",      reply: "Good question – the choosing guide walks through it honestly: what each kind of pack is for, and what is not worth buying.", link: "blog/how-to-choose-procreate-brushes/", linkLabel: "How to choose brushes" },
     { id: "examples",     label: "Need more examples of the results",reply: "Useful to know. The technique guides offer ideas for practising your workflow.", link: "blog.html", linkLabel: "See the technique guides" },
-    { id: "other-product",label: "Looking for something else",       reply: "Tell us what — that list decides what gets made next.", link: "contact.html", linkLabel: "Send a request" },
-    { id: "other",        label: "Something else",                   reply: "Thanks for the honesty — thanks for sharing.", link: "contact.html", linkLabel: "Tell us more" }
+    { id: "other-product",label: "Looking for something else",       reply: "Tell us what – that list decides what gets made next.", link: "contact.html", linkLabel: "Send a request" },
+    { id: "other",        label: "Something else",                   reply: "Thanks for the honesty – thanks for sharing.", link: "contact.html", linkLabel: "Tell us more" }
   ];
 
   var bought = false;
@@ -115,7 +115,7 @@
       '<div class="fb-opts">' + opts + "</div>" +
       '<div class="fb-other" hidden>' +
       '<label class="sr-only" for="fb-other-input">Anything else? (optional)</label>' +
-      '<input id="fb-other-input" type="text" maxlength="180" placeholder="Optional — what were you looking for?" autocomplete="off">' +
+      '<input id="fb-other-input" type="text" maxlength="180" placeholder="Optional – what were you looking for?" autocomplete="off">' +
       '<button class="btn btn-gold btn-sm" type="button" data-fb-send>Send</button></div>' +
       '<div class="fb-thanks" hidden></div>' +
       "</div>";
