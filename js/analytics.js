@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════
-   DigiKitPro — conversion event layer
+   DigiKitPro – conversion event layer
    ---------------------------------------------------------------------
    WHY THIS EXISTS
    Before this file the site loaded GA4 with a bare `config` call and
@@ -7,7 +7,7 @@
    matters: which product pages get attention and which get buy-clicks.
 
    WHAT IT DOES
-   1. Exposes `dkp.track(name, params)` — one entry point for every event.
+   1. Exposes `dkp.track(name, params)` – one entry point for every event.
    2. Forwards to GA4 (`gtag('event', …)`) when GA4 is present.
    3. Keeps a privacy-conscious first-party session summary in localStorage
       so there is measurable data even before GA4 is configured, and so a
@@ -92,7 +92,7 @@
     try {
       window.localStorage.setItem(STORE_KEY, JSON.stringify(log));
     } catch (e) {
-      /* private mode / quota — analytics must never break the page */
+      /* private mode / quota – analytics must never break the page */
     }
   }
   function newLog() {
@@ -339,7 +339,7 @@
   /* ── public API ─────────────────────────────────────────────────────── */
   window.dkp = {
     track: track,
-    /* Local first-party summary. Counts only — safe to read in the console. */
+    /* Local first-party summary. Counts only – safe to read in the console. */
     report: function () {
       var out = JSON.parse(JSON.stringify(LOG));
       out.do_not_track = DNT;

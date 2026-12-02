@@ -22,15 +22,26 @@ from seo_engine import should_fill  # noqa: E402
 from export_product_seo import make_csv  # noqa: E402
 
 
+def site_copy(value):
+    """Mirror core.write()'s public-copy em-dash normalization for expectations."""
+    return re.sub(r"—|&mdash;|&#0*8212;|&#x0*2014;", "–", value or "", flags=re.I)
+
+
 class ProductPage(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.main_alt = None
         self.thumb_alts = []
         self.hrefs = []
+        self.offer_fact_text = []
+        self._offer_depth = 0
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "ul" and "pdp-offer-facts" in a.get("class", "").split():
+            self._offer_depth = 1
+        elif self._offer_depth:
+            self._offer_depth += 1
         if tag == "img" and a.get("id") == "product-main-image":
             self.main_alt = a.get("alt")
         if tag == "a":
@@ -38,6 +49,17 @@ class ProductPage(HTMLParser):
                 self.thumb_alts.append(a.get("data-alt"))
             if a.get("href"):
                 self.hrefs.append(a["href"])
+
+    def handle_endtag(self, tag):
+        if self._offer_depth:
+            if tag == "ul" and self._offer_depth == 1:
+                self._offer_depth = 0
+            else:
+                self._offer_depth = max(0, self._offer_depth - 1)
+
+    def handle_data(self, data):
+        if self._offer_depth and data.strip():
+            self.offer_fact_text.append(data.strip())
 
 
 def load_csv(path):
@@ -100,12 +122,27 @@ def main():
             parsed.feed(markup)
             check(not re.search(r"instant (?:digital )?(?:download|delivery)|download instantly|lifetime access|keep forever|save 80%", markup, re.I),
                   f"{slug}: unverified delivery or savings promise reintroduced")
-            check(parsed.main_alt == p.get("alt"), f"{slug}: main image alt not rendered")
+            check(parsed.main_alt == site_copy(p.get("alt")), f"{slug}: main image alt not rendered")
             check(p["payhipUrl"] in parsed.hrefs, f"{slug}: direct checkout link missing")
+            fact_text = site_copy(" ".join(parsed.offer_fact_text)).lower()
+            expected_facts = [p.get("assets", "")]
+            expected_facts.extend(
+                value.strip()
+                for item in p.get("technical") or []
+                for label, sep, value in [str(item).partition(":")]
+                if sep and label.strip().lower() in {"format", "download"}
+            )
+            check(all(site_copy(value).lower() in fact_text for value in expected_facts if value),
+                  f"{slug}: top offer facts differ from the catalog record")
+            facts_pos = markup.find('class="pdp-offer-facts"')
+            buy_panel_pos = markup.find('class="buy-panel"')
+            buy_caption_pos = markup.find('class="buy-cap"')
+            check(buy_panel_pos < facts_pos < buy_caption_pos,
+                  f"{slug}: contents and file details must sit beside the primary offer")
             if p["images"].get("gallery"):
                 check(len(parsed.thumb_alts) == 1 + len(p["images"]["gallery"]), f"{slug}: gallery count changed")
                 for index, gallery in enumerate(p["images"]["gallery"], 2):
-                    wanted = gallery.get("alt") or f"{p['name']} product image {index}"
+                    wanted = site_copy(gallery.get("alt") or f"{p['name']} product image {index}")
                     check(len(parsed.thumb_alts) >= index and parsed.thumb_alts[index - 1] == wanted,
                           f"{slug}: gallery image {index} inherited incorrect cover description")
 

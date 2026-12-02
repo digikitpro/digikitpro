@@ -11,6 +11,31 @@ def _demote_headings(htmlsrc):
     htmlsrc = re.sub(r"</h1>", "</h3>", htmlsrc, flags=re.I)
     return htmlsrc
 
+def offer_facts_html(p):
+    """Show verified contents and file details beside the product offer.
+
+    Facts come from the same structured record that feeds the technical table,
+    so the short summary near the CTA cannot drift into unverified claims.
+    """
+    facts = []
+    if p.get("assets"):
+        facts.append(("Includes", p["assets"]))
+    for item in p.get("technical") or []:
+        label, sep, value = str(item).partition(":")
+        if not sep:
+            continue
+        key = label.strip().lower()
+        if key == "format":
+            facts.append(("Format", value.strip()))
+        elif key == "download":
+            facts.append(("Download", value.strip()))
+    rows = "".join(
+        f'<li><strong>{esc(label)}:</strong> {esc(value)}</li>'
+        for label, value in facts
+    )
+    return (f'<ul class="pdp-offer-facts" aria-label="Product contents and file details">{rows}</ul>'
+            if rows else "")
+
 def gallery_html(p):
     """The product page gallery: one main frame + one tile per image.
 
@@ -483,6 +508,7 @@ def build_product_pages():
         buy_panel = f"""<div class="buy-panel">
           <div class="buy-top"><span class="buy-label">Price</span>{price_html}</div>
           <a class="btn btn-gold btn-lg" href="{p['payhipUrl']}" target="_blank" rel="noopener" {buy_attrs(p, 'pdp-buy-panel')}>{cta_label_long} <span class="btn-arr">↗</span></a>
+          {offer_facts_html(p)}
           <p class="buy-cap">{caption}</p>
           {bridge}
           {next_step_link(p, depth) if p.get("free") else ""}

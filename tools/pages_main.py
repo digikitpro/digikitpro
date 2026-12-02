@@ -233,13 +233,12 @@ def build_home():
         <div class="hero-ctas">
           <a class="btn btn-gold btn-lg" href="products.html">Shop All Brushes</a>
           <a class="btn btn-line btn-lg" href="freebies.html">Try Free Brushes</a>
-          <a class="btn btn-line btn-lg" href="tools/canvas-calculator/">Canvas Size Calculator</a>
+          <a class="btn btn-line btn-lg" href="products/portrait-skin-brushes-procreate/" data-dkp-event="homepage_product_detail_click" data-dkp-product-id="portrait-skin-brushes-procreate" data-dkp-surface="hero">Explore the $5 Skin Brush Kit</a>
         </div>
         <p class="hero-meta">✓ Procreate on iPad &nbsp;·&nbsp; ✓ Digital delivery via Payhip &nbsp;·&nbsp; ✓ Technical file issues resolved (<a href="refunds.html">policy</a>)</p>
         <div class="trend-pills-wrap" style="margin-top:1.25rem">
           <p class="trend-label">Jump straight to your workflow or free tool</p>
           <div class="trend-pills">
-            <a class="trend-pill" href="products/portrait-skin-brushes-procreate/">Portrait Skin ($5)</a>
             <a class="trend-pill" href="products/essential-line-art-sketch-kit/">Line Art &amp; Sketch ($5)</a>
             <a class="trend-pill" href="products/organic-watercolor-80-brushes/">80 Watercolor Brushes ($5)</a>
             <a class="trend-pill" href="season/christmas/">Christmas Brushes ($5–$8)</a>

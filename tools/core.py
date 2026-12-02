@@ -240,7 +240,8 @@ def _script_fingerprint(name):
     except OSError:
         return "0"
 
-SCRIPT_VERSIONS = {name: _script_fingerprint(name) for name in ("main.js", "motion.js", "analytics.js", "translate.js")}
+SCRIPT_VERSIONS = {name: _script_fingerprint(name) for name in (
+    "main.js", "motion.js", "analytics.js", "translate.js", "feedback.js")}
 
 def script_src(depth, name):
     return rel(depth, "js/" + name) + "?v=" + SCRIPT_VERSIONS[name]
@@ -514,7 +515,7 @@ def head(title, desc, canonical, depth, schemas=None, og_image=None, page_type="
     # one less request for them.
     gs = ('\n  <script src="' + rel(depth, 'js/gallery.js') + '" defer></script>') if gallery else ""
     # Avoid an unsolicited survey when there is no collector to receive it.
-    feedback_script = ('\n  <script src="' + rel(depth, 'js/feedback.js') + '" defer></script>') if FEEDBACK_ENDPOINT else ""
+    feedback_script = ('\n  <script src="' + script_src(depth, 'feedback.js') + '" defer></script>') if FEEDBACK_ENDPOINT else ""
     if schemas:
         for sc in schemas:
             s += f' <script type="application/ld+json">{json.dumps(sc, ensure_ascii=False)}</script>\n'
@@ -1921,6 +1922,12 @@ def season_band(depth=0):
 </section>"""
 
 def write(path, content):
+    # The storefront copy rule is no em dash characters in anything visitors
+    # can read, copy, or share. Source data may use them, so normalize public
+    # HTML, feeds, sitemaps, and the generated search index at the output edge.
+    # This changes punctuation only, never URLs, IDs, selectors, or filenames.
+    if path.endswith((".html", ".xml", ".csv", ".js")):
+        content = re.sub(r"—|&mdash;|&#0*8212;|&#x0*2014;", "–", content, flags=re.I)
     # Conditional template blocks can leave indentation-only lines. Keep the
     # generated HTML diff clean without changing text or non-HTML files.
     if path.endswith(".html"):

@@ -76,8 +76,10 @@ the 2026-09-17 card-media uncrop: product cards must frame the artwork whole
 inside one uniform 4:3 frame, and the mat behind it must not be painted over.
 The three 2026-09-17 finder-combo checks were replaced on 2026-09-18 when
 the Find My Brush Kit was removed in full: the page and both scripts must be
-gone, no generated page may reference them, and the hero must offer exactly
-the two storefront CTAs (Shop All Brushes / Try Free Brushes). The two
+gone, no generated page may reference them, and the hero must retain its
+catalog and free-resource routes (Shop All Brushes / Try Free Brushes). A
+tracked direct product path was added alongside those routes in the current pass.
+The two
 homepage-IA checks were re-pinned on 2026-09-19 to the proof-first order —
 results → ebooks → popular → craft → bundles → master-library → free → articles → newsletter — a re-pin of the same two checks, so the count is unchanged.
 And re-pinned again on 2026-11-10 to insert `christmas` ahead of `popular`
@@ -491,11 +493,13 @@ def main() -> int:
 
     # ── 43 information architecture (product-first storefront) ─────────
     home_html = read("index.html")
-    # The hero is the storefront's first job: two CTAs, named exactly.
-    check("hero CTAs are Shop All Brushes + Try Free Brushes",
+    # Keep broad browse and free-start options, and surface a direct priced
+    # product path without presenting it as a best seller.
+    check("hero keeps shop and free entry points plus a tracked $5 kit route",
           'href="products.html">Shop All Brushes' in home_html
-          and 'href="freebies.html">Try Free Brushes' in home_html,
-          "products.html + freebies.html as the two entry points")
+          and 'href="freebies.html">Try Free Brushes' in home_html
+          and 'href="products/portrait-skin-brushes-procreate/" data-dkp-event="homepage_product_detail_click"' in home_html,
+          "catalog, free resources, and a measured route to the $5 skin kit")
     unsupported_home_claims = (
         "hand-tested procreate brush kits",
         "most-chosen $5–$8 procreate kits",
@@ -1395,11 +1399,17 @@ def main() -> int:
 
     fingerprints = {name: hashlib.sha256((ROOT / "js" / name).read_bytes()).hexdigest()[:12]
                     for name in ("main.js", "analytics.js", "motion.js", "translate.js")}
+    feedback_version = hashlib.sha256((ROOT / "js" / "feedback.js").read_bytes()).hexdigest()[:12]
     stale_scripts = [str(p.relative_to(ROOT)) for p in html_files if not is_verification_page(p)
                      and any(f'js/{name}?v={version}' not in p.read_text(encoding="utf-8")
                              for name, version in fingerprints.items())]
+    stale_feedback = [str(p.relative_to(ROOT)) for p in html_files if not is_verification_page(p)
+                      and "js/feedback.js" in p.read_text(encoding="utf-8")
+                      and f'js/feedback.js?v={feedback_version}' not in p.read_text(encoding="utf-8")]
     check("generated pages reference current cache-versioned site scripts",
-          not stale_scripts, f"{len(html_files)} HTML files checked" if not stale_scripts else str(stale_scripts[:5]))
+          not stale_scripts and not stale_feedback,
+          f"{len(html_files)} HTML files checked" if not stale_scripts and not stale_feedback
+          else str((stale_scripts + stale_feedback)[:5]))
 
     check("both build workflows expose the analytics kill switch",
           "DKP_ANALYTICS: ${{ vars.DKP_ANALYTICS || 'true' }}" in deploy

@@ -133,7 +133,7 @@ h3{font-size:1.15rem}
 
 /* ── sections ──
    Deliberate vertical rhythm: major sections breathe instead of reading as
-   one continuous block. Spacing only — no colour changes. */
+   one continuous block. Spacing only – no colour changes. */
 .section{padding:3.8rem 0}
 @media(min-width:720px){.section{padding:5rem 0}}
 .section-alt{background:var(--surface)}
@@ -160,7 +160,7 @@ h3{font-size:1.15rem}
 @media(min-width:1280px){.cards{grid-template-columns:repeat(4,1fr)}}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s ease,transform .2s ease}
 .card:hover{border-color:rgba(201,168,106,.5);transform:translateY(-3px)}
-/* Card media: one full-bleed frame per card — the artwork touches all four edges,
+/* Card media: one full-bleed frame per card – the artwork touches all four edges,
    and the frame takes the ratio that costs THIS cover the least.
    HISTORY, because every previous rule in this block was reached by measurement:
    1. object-fit:cover inside ONE hard frame is the original sin and is still what
@@ -170,11 +170,11 @@ h3{font-size:1.15rem}
       average (13.5% of its painted content), and 25-58% for the 10 covers whose
       ratio sits furthest from 4:3.
       Every cover carries its product name, a brand lockup or a feature-icon row
-      BAKED INTO THE ARTWORK edges, so a blind crop slices them off — the Master
+      BAKED INTO THE ARTWORK edges, so a blind crop slices them off – the Master
       Library ribbon arrived as "PICK" (docs/CARD-MEDIA-FRAMING-2026-09-17.md).
    2. The answer was a uniform frame with object-fit:contain (1:1 on 2026-09-17,
       4:3 on 2026-09-20, docs/PRODUCT-CARDS-4X3-FRAME-2026-09-20.md). Nothing was
-      sliced and mean fill reached 83.9% — but the 16.1% that was left was MAT,
+      sliced and mean fill reached 83.9% – but the 16.1% that was left was MAT,
       and that is what the storefront then read as "the product images are tiny":
       the 41 landscape banners sat in 5.6% letterboxes above and below them, and
       the 9 portrait covers reached only 42-61% of the frame with a dark gutter
@@ -182,10 +182,10 @@ h3{font-size:1.15rem}
       and rejected on this pass too: a CSS background is never lazy-loaded, so it
       pulls all 51 catalog artworks at first paint and undoes the loading="lazy"
       that 47 of them carry.
-   3. 2026-09-20 — full bleed, by ladder. Keep `cover` (the complaint was the
+   3. 2026-09-20 – full bleed, by ladder. Keep `cover` (the complaint was the
       gutter, not the crop) and stop forcing one ratio onto 51 different ones:
       each card's frame takes the rung of a 7-step ladder closest to its own
-      artwork ratio — 16:9, 3:2, 4:3, 1:1, 4:5, 3:4, 2:3 — picked by media_rung()
+      artwork ratio – 16:9, 3:2, 4:3, 1:1, 4:5, 3:4, 2:3 – picked by media_rung()
       in tools/core.py, so the crop costs what it has to and no more. Mean crop
       16.1% -> 0.6% of the cover's box (13.5% -> 0.4% of its painted content): 50
       of 51 covers lose under 5%, and only the Morocco itinerary (0.563, so its
@@ -197,7 +197,7 @@ h3{font-size:1.15rem}
       the text block absorbs the difference. A cover with no recorded sizes falls
       back to 4:3, the frame this site shipped before. */
 .card-media{position:relative;display:block;width:100%;padding:0;margin:0;aspect-ratio:4/3;overflow:hidden;background:var(--mat)}
-/* THE LADDER — one aspect-ratio per rung and nothing else, so the fit, the mat
+/* THE LADDER – one aspect-ratio per rung and nothing else, so the fit, the mat
    and every other card rule stay in the two lines above and the one below. */
 .card-media.media-16x9{aspect-ratio:16/9}
 .card-media.media-3x2{aspect-ratio:3/2}
@@ -220,7 +220,7 @@ h3{font-size:1.15rem}
 /* Product-card badges leave the artwork. A contained image always reaches the
    frame's own corners, so no in-frame corner has mat enough to hold a badge
    without covering the art. The badge now shares the card body's first line
-   with the category — a "corner badge" pinned to the body's top-right, which
+   with the category – a "corner badge" pinned to the body's top-right, which
    can never touch the artwork at any width. */
 .card-top{width:100%;padding:.65rem .75rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
 /* margin-left:auto keeps the badge on the right even when a very narrow card
@@ -240,7 +240,7 @@ h3{font-size:1.15rem}
 .ebook-card.edu-deep{position:relative;border-color:rgba(201,168,106,.5);box-shadow:0 0 0 1px rgba(201,168,106,.14),0 24px 56px -22px rgba(201,168,106,.32)}
 .ebook-card.edu-deep::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#D8BA7E,var(--gold) 55%,var(--gold-deep));z-index:2}
 /* the cover is the card's hero: full width, whole cover on the shared mat
-   (contain — a PDF cover with a title is never cropped) */
+   (contain – a PDF cover with a title is never cropped) */
 .ebook-cover{display:block;aspect-ratio:3/4;background:var(--mat)}
 .ebook-cover img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:none}
 .ebook-body{padding:1.25rem 1.35rem 1.3rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
@@ -318,7 +318,7 @@ h3{font-size:1.15rem}
 .article-hero{margin:0 0 2rem;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
 /* Hero shows the linked product's COVER artwork, which has the product name
    baked into it. A fixed-height frame + object-fit:cover centre-cropped every
-   cover (portrait 3:4 covers lost >50% of their height — brand header, title
+   cover (portrait 3:4 covers lost >50% of their height – brand header, title
    and feature icons sliced off), so the hero now renders the full artwork at
    its natural ratio; height:auto + the width/height attrs keep zero CLS. */
 .article-hero img{width:100%;height:auto;object-fit:contain;background:none}
@@ -420,7 +420,7 @@ h3{font-size:1.15rem}
 .gal-thumb[aria-current="true"]{opacity:1;border-color:var(--gold)}
 .gal-thumb:focus-visible,.gal-nav:focus-visible,.gal-main img:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:var(--radius-sm)}
 .gal-main img:focus-visible{border-radius:var(--radius)}
-/* prev / next over the artwork — same button idiom as the Masterclass
+/* prev / next over the artwork – same button idiom as the Masterclass
    "look inside" slider (.look-nav-btn), so it is native to the site */
 .gal-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid rgba(245,242,235,.2);border-radius:999px;background:rgba(10,10,12,.45);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);color:#F7F2E6;cursor:pointer;opacity:0;pointer-events:none;transition:opacity var(--tap) var(--ease),background var(--tap) var(--ease),border-color var(--tap) var(--ease),color var(--tap) var(--ease)}
 .gal-nav-prev{left:10px}
@@ -430,7 +430,7 @@ h3{font-size:1.15rem}
 .gal-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* on touch, and whenever the artwork is the narrow column, the arrows stay put */
 @media(hover:none),(max-width:959px){.gal-nav{opacity:1;pointer-events:auto}}
-/* image counter: 2 / 4 — lives where the frame has no other furniture */
+/* image counter: 2 / 4 – lives where the frame has no other furniture */
 .gal-count{position:absolute;left:10px;bottom:10px;z-index:3;padding:.32rem .55rem;border:1px solid rgba(245,242,235,.16);border-radius:999px;background:rgba(10,10,12,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:600 .66rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);pointer-events:none}
 [data-gallery-single] .gal-nav,[data-gallery-single] .gal-count{display:none}
 @media(max-width:600px){
@@ -457,6 +457,9 @@ h3{font-size:1.15rem}
 .buy-top{display:flex;flex-direction:column;gap:.2rem;margin-right:auto}
 .buy-label{font:600 .62rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .buy-cap{width:100%;border-top:1px solid var(--border);margin:0;padding-top:.8rem;font-size:.8rem;color:var(--muted)}
+.pdp-offer-facts{display:flex;flex-wrap:wrap;gap:.3rem .9rem;flex:1 1 100%;list-style:none;margin:0;padding:0;color:var(--muted);font-size:.78rem;line-height:1.45}
+.pdp-offer-facts li{max-width:100%;overflow-wrap:anywhere}
+.pdp-offer-facts strong{color:var(--text);font-weight:600}
 /* technical spec table */
 .spec-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden}
 .spec-table th,.spec-table td{padding:.75rem 1.05rem;text-align:left;vertical-align:top;font-size:.92rem}
@@ -526,7 +529,7 @@ h3{font-size:1.15rem}
 
 /* ── product gallery lightbox (js/gallery.js) ──
    Retired here: the old dialog.gal-light that js/main.js built. It had no
-   close button, no arrows and no scroll lock — one click anywhere closed it,
+   close button, no arrows and no scroll lock – one click anywhere closed it,
    including a click on the artwork. This is the real viewer: dark translucent
    scrim, full-resolution image, close button, prev/next, arrow keys, Esc,
    click-outside-to-close, and the page behind it cannot scroll. */
@@ -633,7 +636,7 @@ body{top:0 !important}
 .lang-toast .text-link{white-space:nowrap}
 
 /* ══════════════════════════════════════════════════════════════════════
-   PHASE 1 — SALES FOUNDATION COMPONENTS
+   PHASE 1 – SALES FOUNDATION COMPONENTS
    Appended only. Every rule reuses the existing tokens (--gold, --surface,
    --border, --radius, .btn, .badge, .price, .eyebrow, .grid) so the new
    sections are visually indistinguishable from the original design system.
@@ -775,7 +778,7 @@ body{top:0 !important}
 .faq-q[open] summary::after{content:"–"}
 
 /* ══════════════════════════════════════════════════════════════════════
-   MOTION SYSTEM — "the same site, alive"
+   MOTION SYSTEM – "the same site, alive"
    ----------------------------------------------------------------------
    Motion design only: no new colours, no new type, no new layout. Every
    rule below animates `opacity`, `transform` or `translate` (GPU-friendly)
@@ -869,7 +872,7 @@ html.js-motion .ba-cta.rv-in{opacity:1;translate:0 0}
 html.js-motion [data-wipe]::after{transform:scaleX(1)}
 html.js-motion [data-wipe].rv-in::after{transform:scaleX(0);transform-origin:0 50%}
 
-/* ══ 2. HERO — entrance + ambient + cursor parallax ════════════════════ */
+/* ══ 2. HERO – entrance + ambient + cursor parallax ════════════════════ */
 @keyframes dkpRise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
 @keyframes dkpFloat{0%,100%{translate:0 -3px}50%{translate:0 4px}}
 html.js-motion .hero-copy > *{opacity:1}
@@ -881,7 +884,7 @@ html.js-motion .hero-in .hero-copy > *:nth-child(4){animation-delay:.34s}
 html.js-motion .hero-in .hero-copy > *:nth-child(5){animation-delay:.42s}
 html.js-motion .hero-in .hero-copy > *:nth-child(6){animation-delay:.5s}
 /* showcase covers: the stagger offsets live in `transform`, the entrance
-   and the ambient float live in `translate` — they compose, nothing fights */
+   and the ambient float live in `translate` – they compose, nothing fights */
 html.js-motion .hero-showcase .hero-card{opacity:1}
 html.js-motion .hero-in .hero-showcase .hero-card{animation:dkpRise .85s var(--ease) both}
 html.js-motion .hero-in .hero-card.h1{animation-delay:.2s}
@@ -905,7 +908,7 @@ html.js-motion .hero-in .hero-card.h3{animation-delay:.44s}
 .hero-card.h3{--depth:14px;--stagger:36px;
   transform:translate3d(calc(var(--mx,0) * var(--depth)),calc(var(--my,0) * var(--depth) + var(--stagger)),0)}
 
-/* ══ 3. BUTTONS — lift, arrow nudge, press-down (colours untouched) ════ */
+/* ══ 3. BUTTONS – lift, arrow nudge, press-down (colours untouched) ════ */
 .btn,.cat-pill,.trend-pill,.chip,.craft-card,.card,.art-card,.cat-tile,.bundle-tile,.ebook-card,.why{transition:transform var(--tap) var(--ease),box-shadow var(--tap) var(--ease),border-color var(--tap) var(--ease),background var(--tap) var(--ease),color var(--tap) var(--ease),opacity var(--rv-d) var(--ease)}
 .btn:hover{transform:translateY(-2px)}
 .btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(201,168,106,.5)}
@@ -915,15 +918,15 @@ html.js-motion .hero-in .hero-card.h3{animation-delay:.44s}
 .btn:hover .btn-arr{transform:translateX(3px)}
 .btn-sm:hover{transform:translateY(-1px)}
 
-/* ══ 4. PRODUCT CARDS — "this is something I can click" ════════════════ */
+/* ══ 4. PRODUCT CARDS – "this is something I can click" ════════════════ */
 .card:hover{transform:translateY(-6px);border-color:rgba(201,168,106,.55);box-shadow:0 26px 50px -28px rgba(0,0,0,.85),0 0 0 1px rgba(201,168,106,.08)}
 /* Both card-media hover zooms that used to live here stay gone: the media is
-   `cover` now, so a 6% zoom is 6% of the artwork's own edge cropped off — the
+   `cover` now, so a 6% zoom is 6% of the artwork's own edge cropped off – the
    exact slicing docs/CARD-MEDIA-FRAMING-2026-09-17.md exists to prevent, just
    deferred to mouseover. The ladder already spends what it must (under 5% for
    50 of 51 covers); the frame does not also take a hover tax. The card still
    lifts (above) with its border, shadow, badge, title and button, so the
-   affordance is intact — and the dead `img.fit.contain` override, whose classes
+   affordance is intact – and the dead `img.fit.contain` override, whose classes
    no template emits, went with them. */
 .card:active{transform:translateY(-2px) scale(.995)}
 .card:hover .card-title a{color:var(--gold)}
@@ -946,7 +949,7 @@ html.js-motion .hero-in .hero-card.h3{animation-delay:.44s}
 .cat-tile:hover .cat-n{transform:translateX(2px)}
 .cat-tile .cat-n{transition:transform var(--tap) var(--ease)}
 
-/* ══ 6. BUNDLES — layered depth, feels like a system not a card ════════ */
+/* ══ 6. BUNDLES – layered depth, feels like a system not a card ════════ */
 .bundle-tile{transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s var(--ease)}
 .bundle-tile:hover{transform:translateY(-6px);border-color:rgba(201,168,106,.5);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
 .bundle-tile:hover img{transform:none}
@@ -965,7 +968,7 @@ html.js-motion .hero-in .hero-card.h3{animation-delay:.44s}
 .art-card .text-link{transition:transform var(--tap) var(--ease),color var(--tap) var(--ease);display:inline-block}
 .art-card:hover .text-link{transform:translateX(3px)}
 
-/* ══ 8. BEFORE / AFTER — the result, not the brushes ══════════════════ */
+/* ══ 8. BEFORE / AFTER – the result, not the brushes ══════════════════ */
 .ba-section{background:linear-gradient(170deg,rgba(201,168,106,.045),rgba(201,168,106,0) 60%),var(--bg);padding:3.8rem 0}
 @media(min-width:720px){.ba-section{padding:5rem 0}}
 .flagship-band{--wipe-bg:#141318}   /* match the band gradient so the reveal wipe is seamless */
@@ -1035,7 +1038,7 @@ html.js-motion .hero-in .hero-card.h3{animation-delay:.44s}
 .scroll-progress span{display:block;height:100%;width:0;transform-origin:0 50%;
   background:linear-gradient(90deg,var(--gold-deep),var(--gold));box-shadow:0 0 10px -2px rgba(201,168,106,.6)}
 
-/* ══ 11. MOBILE — shorter, calmer, no parallax ════════════════════════ */
+/* ══ 11. MOBILE – shorter, calmer, no parallax ════════════════════════ */
 @media(max-width:720px){
   :root{--rv-d:.4s;--rv-y:12px}
   /* phones: no staggered cover offsets, no cursor parallax (there is no cursor) */
@@ -1045,7 +1048,7 @@ html.js-motion .hero-in .hero-card.h3{animation-delay:.44s}
   .ba-grip{width:40px;height:40px}
 }
 
-/* ══ 12. REDUCED MOTION — simple fades, no travel, no looping ══════════ */
+/* ══ 12. REDUCED MOTION – simple fades, no travel, no looping ══════════ */
 @media(prefers-reduced-motion:reduce){
   html.js-motion .sec-head,html.js-motion .sec-note,html.js-motion .trend-label,
   html.js-motion .trend-pills,html.js-motion .cat-marquee,html.js-motion .flag-media,
@@ -1071,7 +1074,7 @@ html.js-motion .hero-in .hero-card.h3{animation-delay:.44s}
 }
 
 /* ══════════════════════════════════════════════════════════════════════
-   REDESIGN 2026-09 — trust bridge, best-seller band, testimonial slots,
+   REDESIGN 2026-09 – trust bridge, best-seller band, testimonial slots,
    freebie direct-download row. Appended only; every rule reuses the
    existing tokens (--gold, --surface, --border, --radius, --muted) so the
    palette is untouched. Mobile-first.
@@ -1089,7 +1092,7 @@ html.js-motion .hero-in .hero-card.h3{animation-delay:.44s}
 /* ── best-seller spotlight: one SHORT horizontal feature ────────────────
    Sits inside the "Featured Brush Kits" section. Controlled max-width,
    natural image aspect (no fixed heights, no stretching), teaser-length
-   copy only — the full sales argument lives on the product page. Class
+   copy only – the full sales argument lives on the product page. Class
    names are new (.bs-*) on purpose: the old band reused .fb-inner, which
    collided with the feedback sheet's identically-named container and
    clamped the whole feature to a 520px card. */
@@ -1136,7 +1139,7 @@ html.js-motion .hero-in .hero-card.h3{animation-delay:.44s}
    Starter → Advanced → Ultimate → Master Library as one climb, replacing the
    old .bundles-grid tile row (tiles show artwork; a ladder step has to show
    what you get). Same tokens only: --gold, --surface, --border, --radius.
-   Mobile-first — the "↑" is a text arrow on narrow screens, so it can never
+   Mobile-first – the "↑" is a text arrow on narrow screens, so it can never
    overlap a neighbour when the row wraps from 1 → 4 columns. */
 .ladder{list-style:none;display:grid;gap:16px;grid-template-columns:1fr;margin:0;padding:0;counter-reset:none}
 @media(min-width:620px){.ladder{grid-template-columns:repeat(2,1fr)}}
@@ -1162,7 +1165,7 @@ html.js-motion .hero-in .hero-card.h3{animation-delay:.44s}
 .ladder-who{font-size:.85rem;line-height:1.55;margin:0}
 .ladder-assets{font-size:.8rem;color:var(--text);margin:.15rem 0 0}
 .ladder-assets b{font-weight:600;letter-spacing:.01em}
-/* "Inside: N kits" + the real kit list — only rendered when products.json
+/* "Inside: N kits" + the real kit list – only rendered when products.json
    carries bundleContents, so the count is never estimated */
 .ladder-incl{margin:.55rem 0 0;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
 .ladder-incl-list{list-style:none;margin:.5rem 0 0;padding:.55rem 0 0;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:.3rem}
@@ -1186,7 +1189,7 @@ html.js-motion .hero-in .hero-card.h3{animation-delay:.44s}
 }
 
 /* ══════════════════════════════════════════════════════════
-   PINTEREST — save buttons, footer CTA, share rows
+   PINTEREST – save buttons, footer CTA, share rows
    Everything below renders only while a Pinterest profile is set
    (tools/core.py → SOCIAL["Pinterest"], overridable with the
    PINTEREST_URL env var). Dark theme, gold accents and the card
@@ -1232,7 +1235,7 @@ html.js-motion .hero-in .hero-card.h3{animation-delay:.44s}
 .journey-step:hover .pin-btn,
 .up-inner:hover .pin-btn{opacity:1;transform:none}
 
-/* touch screens have no hover state — the button is simply always on */
+/* touch screens have no hover state – the button is simply always on */
 @media(hover:none),(max-width:680px){
   .pin-btn{opacity:1;transform:none}
 }
@@ -1266,7 +1269,7 @@ html.js-motion .hero-in .hero-card.h3{animation-delay:.44s}
 }
 
 /* ──────────────────────────────────────────────────────────────────────────
-   BUYER GUIDES — bundle comparison table (guides/procreate-bundles-compared/)
+   BUYER GUIDES – bundle comparison table (guides/procreate-bundles-compared/)
    Mirrors the .prose table styling, but usable outside .prose containers.
    ────────────────────────────────────────────────────────────────────────── */
 .table-wrap table{width:100%;min-width:640px;border-collapse:collapse;font-size:.92rem}
@@ -1278,7 +1281,7 @@ html.js-motion .hero-in .hero-card.h3{animation-delay:.44s}
 .table-wrap tbody tr:hover{background:rgba(201,168,106,.05)}
 
 /* ──────────────────────────────────────────────────────────────────────────
-   PARTNER PORTAL — /partner/ (tools/pages_partner.py)
+   PARTNER PORTAL – /partner/ (tools/pages_partner.py)
    Reuses the design system (--gold, --surface, --border, .btn, .trend-pill,
    .faq-q, .table-wrap) so the page reads as part of the shop, not a bolt-on.
    The step list borrows the numbered-circle pattern from .install-steps.
@@ -1349,7 +1352,7 @@ html.js-motion .hero-in .hero-card.h3{animation-delay:.44s}
 .pt-assets{margin-top:2.6rem;padding-top:1.8rem;border-top:1px solid var(--border)}
 .pt-assets .pt-sub{margin-top:0}
 
-/* ── Look Inside the Masterclass (PDP) — 4 real pages placeholder ── */
+/* ── Look Inside the Masterclass (PDP) – 4 real pages placeholder ── */
 .look-inside .look-note{margin-top:1rem;font-size:.88rem}
 .look-grid{display:grid;gap:1rem;margin-top:1.2rem;grid-template-columns:1fr}
 @media(min-width:640px){.look-grid{grid-template-columns:repeat(2,1fr)}}
@@ -1384,7 +1387,7 @@ html.js-motion .hero-in .hero-card.h3{animation-delay:.44s}
   .flag-inner{gap:1.6rem}
 }
 
-/* Look Inside — real interiors: grid classes kept for the placeholder fallback;
+/* Look Inside – real interiors: grid classes kept for the placeholder fallback;
    when real interiors exist the section now renders .look-slider (below). */
 .look-grid--real{grid-template-columns:1fr}
 @media(min-width:640px){.look-grid--real{grid-template-columns:repeat(2,1fr)}}
@@ -1397,7 +1400,7 @@ html.js-motion .hero-in .hero-card.h3{animation-delay:.44s}
    so with JS off (and for crawlers) every interior page is still on the page;
    js/main.js adds `.is-js`, which collapses the stack to one page at a time
    and wires swipe / drag / dots / thumbs / arrow keys. Nav, bar and thumbs
-   stay display:none until JS is live — never a control that does nothing. */
+   stay display:none until JS is live – never a control that does nothing. */
 .look-slider{margin-top:1.4rem;border:1px solid var(--border);border-radius:calc(var(--radius) + 4px);background:linear-gradient(180deg,#17171C,#101014);box-shadow:var(--shadow);overflow:hidden}
 .look-viewport{position:relative;overflow:hidden}
 .look-track{display:flex;flex-wrap:wrap;gap:1rem}
@@ -1489,13 +1492,13 @@ a.hero-card--link:hover .hero-cap b{text-decoration:underline;text-underline-off
 .grid.cards-4 .card-foot{flex-wrap:wrap;gap:.5rem}
 
 /* ── 2b · #popular premium row (homepage Best sellers ONLY) ────────────
-   Scoped FINISH for the best-sellers row — shell, hairline, type, price —
+   Scoped FINISH for the best-sellers row – shell, hairline, type, price –
    never the frame. The four cards use the same full-bleed .card-media ladder as
    every other product card on the site (verify checks 81–82; check 88 pins THIS
    row to it): no #popular rule may set an aspect-ratio, a padding, a height or
    a fit on the media or its img. Three of the four covers are portrait renders
    (750x946 / 750x928) that now sit on the 4:5 rung edge to edge, and the fourth
-   is a 4:3 landscape banner (580x435) on its own rung — no card in this row is
+   is a 4:3 landscape banner (580x435) on its own rung – no card in this row is
    letterboxed on a mat any more, which is what made the lead row of the
    storefront read as small artwork. An earlier pass re-docked this row in a 4:3
    box with a 1rem/1.1rem inset: it cropped nothing, but it made the storefront's
@@ -1509,7 +1512,7 @@ a.hero-card--link:hover .hero-cap b{text-decoration:underline;text-underline-off
 /* The pedestal drop-shadow this row used to put on the media img is gone: the
    media clips (overflow:hidden) and the artwork now fills it edge to edge, so a
    shadow outside the image box had nothing left to fall on. The brightness on
-   hover stays — it reads on the pixels, not around them. */
+   hover stays – it reads on the pixels, not around them. */
 #popular .card:hover .card-media img{filter:brightness(1.05)}
 /* roomier body, gold price: the premium read without new claims */
 #popular .card-body{padding:0;gap:0}
@@ -1595,8 +1598,8 @@ a.hero-card--link:hover .hero-cap b{text-decoration:underline;text-underline-off
 .ebooks-grid .ebook-card{border:1px solid var(--border);border-radius:var(--radius);background:linear-gradient(150deg,#191920 0%,#101014 72%);overflow:visible;height:auto;min-width:0;display:flex;flex-direction:column;align-items:stretch;transition:border-color .25s,transform .25s,box-shadow .25s}
 .ebooks-grid .ebook-card:hover{border-color:rgba(201,168,106,.55);transform:translateY(-3px);box-shadow:0 22px 50px -20px rgba(201,168,106,.28)}
 .ebooks-grid .ebook-card.edu-deep{position:relative;border-color:rgba(201,168,106,.42);box-shadow:0 0 0 1px rgba(201,168,106,.12),0 24px 56px -22px rgba(201,168,106,.30)}
-/* Gold top bar: a 3px strip cannot carry a 13px corner radius — CSS scales the
-   radius down and the strip spills past the card's rounded corner — so the box
+/* Gold top bar: a 3px strip cannot carry a 13px corner radius – CSS scales the
+   radius down and the strip spills past the card's rounded corner – so the box
    is as tall as that corner and only its top 3px are painted: the painted arc
    is then the card's inner arc exactly, with no clip needed. Decoration only,
    so it never intercepts a click. */
