@@ -1,10 +1,11 @@
 ---
 title: Best Procreate Canvas Size and DPI for Digital Art
+seo_title: Best Procreate Canvas Size & DPI: Pixel Chart
 subtitle: ""
 slug: procreate-canvas-size-dpi-guide
-description: Choose a Procreate canvas size and DPI for screen art, portraits, line art, and print without sacrificing layer space or texture control.
+description: Procreate canvas sizes for screen and print: pixel chart, DPI formula, an 8 × 10-inch example at 300 DPI, and how canvas size affects layer count.
 date: 2026-09-14
-modified: 2026-09-14
+modified: 2026-11-10
 category: Guides
 primary_keyword: best Procreate canvas size and DPI
 secondary_keywords: [Procreate canvas size for print, Procreate DPI guide, Procreate canvas size for digital art, how many pixels for Procreate]
@@ -22,6 +23,8 @@ The best Procreate canvas size depends on where the artwork will be used. Screen
 If you want an 8 × 10 inch print at 300 DPI, the working pixel dimensions are 2,400 × 3,000 pixels. If the artwork is only for a screen, choose pixel dimensions that fit the platform or display; DPI is less important to the on-screen appearance.
 
 Procreate’s official [Canvas reference](https://help.procreate.com/procreate/handbook/actions/actions-canvas) says 300 DPI is the standard starting point for printing and 72–144 DPI is a standard range for screens. Confirm the final requirements with your printer or publishing platform.
+
+Need pixels for a custom print size? Use the [free Procreate Canvas Size & DPI Calculator](/tools/canvas-calculator/) to convert your dimensions, then check your iPad’s available layer count before you start.
 
 ## Practical starting points
 

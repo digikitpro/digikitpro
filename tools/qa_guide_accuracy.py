@@ -5,6 +5,7 @@ Run after ``python3 tools/build.py``. These tests inspect generated pages;
 passing does not verify Payhip checkout, product archives, ownership, or prices.
 """
 import json
+import re
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -171,6 +172,57 @@ class GuideAccuracyTests(unittest.TestCase):
         for claim in ("step 1 · start free", "step 2 · one $5 kit", "step 3 · only", "top rung of the bundle ladder"):
             self.assertNotIn(claim, text)
         self.assertIn("no paid purchase is required", text)
+
+    def test_canvas_search_guide_routes_to_the_free_calculator(self):
+        path = "/blog/procreate-canvas-size-dpi-guide/"
+        page = load_page("blog/procreate-canvas-size-dpi-guide/index.html")
+        hrefs = page.links_named("free Procreate Canvas Size & DPI Calculator")
+        self.assertEqual(len(hrefs), 1)
+        destination = resolved_path(path, hrefs[0])
+        self.assertEqual(destination, "/tools/canvas-calculator/")
+        self.assert_built_destination(destination)
+        visible = clean(" ".join(page.text)).lower()
+        for fact in ("pixels = inches × dpi", "2,400 × 3,000 pixels", "300 dpi", "layer count"):
+            self.assertIn(fact, visible)
+
+    def test_realistic_skin_article_makes_the_optional_bundle_choice_clear(self):
+        path = "/blog/how-to-create-realistic-skin-in-procreate/"
+        page = load_page("blog/how-to-create-realistic-skin-in-procreate/index.html")
+        destinations = {
+            resolved_path(path, href)
+            for href, label in page.links
+            if label in ("Portrait Skin Brushes for Procreate", "Ultimate Portrait Mastery Bundle")
+        }
+        expected = {
+            "/products/portrait-skin-brushes-procreate/",
+            "/products/ultimate-portrait-mastery-bundle/",
+        }
+        self.assertTrue(expected.issubset(destinations))
+        for destination in expected:
+            self.assert_built_destination(destination)
+
+        visible = clean(" ".join(page.text)).lower()
+        for fact in (
+            "procreate’s built-in brushes; a paid set is optional",
+            "covers seven portrait tasks and includes four paper textures; it is not part of the four-kit bundle",
+            "a 19-brush professional skin texture kit, 43 line-art and sketch brushes, 160 hairstyle stamps, and 30 glitter brushes",
+            "compare its contents before buying both",
+        ):
+            self.assertIn(fact, visible)
+
+        markup = (ROOT / "blog/how-to-create-realistic-skin-in-procreate/index.html").read_text(encoding="utf-8")
+        panel = re.search(r'<aside class="article-products"[^>]*>.*?</aside>', markup, re.S)
+        self.assertIsNotNone(panel)
+        panel_html = panel.group(0)
+        cards = re.findall(r'<article class="card"[^>]*data-dkp-slug="([^"]+)"', panel_html)
+        self.assertEqual(cards, [
+            "portrait-skin-brushes-procreate",
+            "portrait-mastery-kit-46-brushes",
+            "ultimate-portrait-mastery-bundle",
+        ])
+        catalog = {p["slug"]: p for p in json.loads((ROOT / "data/products.json").read_text(encoding="utf-8"))}
+        for slug in cards:
+            self.assertIn(f'<span class="price">{catalog[slug]["priceText"]}</span>', panel_html)
 
     def test_named_unverified_device_and_authorship_claims_are_not_reintroduced(self):
         banned = {
