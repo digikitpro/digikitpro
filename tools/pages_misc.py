@@ -516,7 +516,7 @@ def build_misc():
     write("about.html", html_out)
 
     # ── PRIVACY ──
-    html_out = head("Privacy Policy, DigiKitPro", "How DigiKitPro handles your data: newsletter sign-up, purchases processed securely by Payhip, and your rights.", SITE_URL + "/privacy.html", 0)
+    html_out = head("Privacy Policy, DigiKitPro", "How DigiKitPro handles site analytics, Payhip checkout and digital delivery, and your privacy choices.", SITE_URL + "/privacy.html", 0)
     html_out += header(0)
     email_disclosure = ("If you explicitly subscribe to product news, the configured email provider receives your address and consent choice." if EMAIL_ENDPOINT else "This site currently has no newsletter signup provider. Payhip may ask for an email address when delivering a free or paid product.")
     feedback_disclosure = ("An optional feedback form may send your selected answer and any text you choose to provide to our configured feedback service." if FEEDBACK_ENDPOINT else "The optional feedback collector is not configured on this site.")

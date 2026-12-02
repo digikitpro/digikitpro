@@ -6,6 +6,7 @@ claim that a future provider works. For a configured provider, run an explicit,
 consent-safe integration test with the provider before launch.
 """
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,4 +22,10 @@ for relative in ("index.html", "freebies.html", "products/portrait-mastery-kit-4
     assert 'data-nl-form' not in page, f"{relative}: unconfigured newsletter form rendered"
     assert 'freebies.html' in page, f"{relative}: free-resource route missing"
     print(f"PASS: {relative}: no unconfigured signup form; free-resource route present")
+
+privacy = (ROOT / "privacy.html").read_text(encoding="utf-8")
+match = re.search(r'<meta name="description" content="([^"]*)">', privacy)
+assert match and "newsletter sign-up" not in match.group(1).lower(), \
+    "privacy.html: meta description claims a newsletter signup not configured by default"
+print("PASS: privacy metadata describes the configured checkout and analytics, not an absent newsletter")
 print("Offline form-state QA passed; no provider, consent, delivery, or unsubscribe flow was tested.")

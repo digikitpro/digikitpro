@@ -60,17 +60,15 @@ def main():
         if not ok:
             failures.append(message)
 
-    # Catalog expanded 2026-11-10 with three Christmas SKUs (owner-sanctioned
-    # addition, listed in the PR for this change): Iq8D4 Christmas Sweater Knit
-    # Pattern Brushes, AwePR Christmas Tree Stamp Brushes, 1vTuy Hand-Drawn
-    # Christmas Stamp Brushes. The 2026-10-29 snapshot CSVs were EXTENDED with
-    # matching new rows; the original 51 rows are byte-identical to the dated
-    # snapshot. Re-pin alongside verify.py and the baseline CSVs.
-    # Later on 2026-11-10 the owner supplied the real Payhip listing artwork for
-    # christmas-sweater-knit-pattern-brushes, so its baseline row's current_alt
-    # and gallery_images were re-pinned to the real image set (main + 4 gallery,
-    # 1160x772 / 750x499) — see docs/IMAGE-UPDATE-2026-11-10-christmas-sweater.md.
-    # The original 51 rows remain byte-identical to the dated snapshot.
+    # Catalog expanded on 2026-11-10 with three Christmas SKUs; their rows were
+    # added to the dated snapshots. The sweater listing artwork was later
+    # replaced with owner-supplied originals (see
+    # docs/IMAGE-UPDATE-2026-11-10-christmas-sweater.md).
+    # The 2026-10-29 baseline also predates product-gallery backfills for
+    # master-library-2000-brushes, procreate-palettes-bundle-50 and
+    # master-vault-1000-brushes. Their current_alt/gallery_images fields are
+    # now explicitly re-pinned to data/products.json; all product identity,
+    # price, checkout, content and primary-cover comparisons remain enforced.
     check(len(products) == 54 == len(records) == expected_count, "Snapshot must cover 54 unique products")
     check(sheet_path.is_file() and sheet_path.read_text(encoding="utf-8") == expected_sheet,
           "Product SEO CSV missing or stale")
@@ -138,6 +136,13 @@ def main():
     paid_palettes = (ROOT / "products/procreate-palettes-bundle-50/index.html").read_text(encoding="utf-8")
     check("Complete your order on Payhip and save the files to your iPad." in paid_palettes,
           "Paid palette installation describes a free download")
+
+    skin_page = (ROOT / "products/portrait-skin-brushes-procreate/index.html").read_text(encoding="utf-8")
+    upgrade = re.search(r'<section class="psec upgrade-panel".*?</section>', skin_page, re.S)
+    check(bool(upgrade) and "Ultimate Portrait Mastery Bundle" in upgrade.group(0)
+          and 'href="../../products/ultimate-portrait-mastery-bundle/"' in upgrade.group(0)
+          and 'href="../../products/master-library-2000-brushes/"' in upgrade.group(0),
+          "Portrait Skin presents its documented portrait bundle first and preserves the broader library alternative")
 
     ns = {"g": "http://base.google.com/ns/1.0"}
     pinterest_rows = load_csv(ROOT / "pinterest-feed.csv")

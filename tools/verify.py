@@ -121,7 +121,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 HOST = "https://digikitpro.shop"
-EXPECTED = 115
+EXPECTED = 116
 
 CHECKS: list[tuple[str, bool, str]] = []
 
@@ -496,6 +496,14 @@ def main() -> int:
           'href="products.html">Shop All Brushes' in home_html
           and 'href="freebies.html">Try Free Brushes' in home_html,
           "products.html + freebies.html as the two entry points")
+    unsupported_home_claims = (
+        "hand-tested procreate brush kits",
+        "most-chosen $5–$8 procreate kits",
+        "our most popular single-workflow procreate sets",
+    )
+    check("homepage avoids unverified testing and popularity claims",
+          not any(claim in home_html.lower() for claim in unsupported_home_claims),
+          "editorially featured products are not presented as tested or sales-ranked")
 
     # ── 44–45 information architecture (result-first storefront) ───────
     # 2026-09-18 exact reorder (owner brief): proof first, discovery before

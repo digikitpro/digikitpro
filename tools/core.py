@@ -1205,7 +1205,7 @@ def feature_band(depth=0):
     if not points:
         assets = esc(p.get("assets") or "Professional brush set")
         points = [a.strip().capitalize() for a in assets.replace(" + ", "+").split("+") if a.strip()][:5] \
-            or ["Hand-tested brushes"]
+            or ["Brush tools"]
     chips = "".join(f"<li>{esc(x)}</li>" for x in points)
     u = rel(depth, 'products/' + p['slug'] + '/')
     # Split "X for Procreate" so the qualifier sits on its own muted line.
@@ -1584,20 +1584,42 @@ def flagship_band(depth=0, bridge=True, ladder_href=None, home=False, neutral_co
 
 
 def upgrade_panel(p, depth):
-    """Level 2/3 → Level 4 ladder on a product page.
-    Shown only where an upgrade is genuinely logical: never on the flagship
-    itself, never on free products (a free visitor gets the starter path
-    instead), never on lifestyle products, and never on education products
-    (Masterclass is the education layer — pitching the brush library against
-    it with a +$0 delta confuses the product format and the ladder)."""
-    f = flagship()
+    """Contextual larger-kit comparison on eligible paid product pages.
+
+    The broad Master Library remains the default next rung, but a product with
+    a clearly documented, relevant bundle uses that bundle instead. Never show
+    this panel on free, lifestyle, flagship or education products.
+    """
+    broad_library = flagship()
+    portrait_bundle = (BY_SLUG.get("ultimate-portrait-mastery-bundle")
+                       if p["slug"] == "portrait-skin-brushes-procreate" else None)
+    f = portrait_bundle or broad_library
     if not f or p["slug"] == f["slug"] or p.get("free") or line_of(p) == "lifestyle":
         return ""
     tier = tier_of(p)
     if tier in ("flagship", "education"):
         return ""
     diff = f["price"] - p.get("price", 0)
-    if tier == "bundle":
+    secondary_offer = ""
+    if p["slug"] == "portrait-skin-brushes-procreate" and portrait_bundle:
+        head_txt = "Want the skin set with more portrait tools?"
+        body = (f"The {f['priceText']} Ultimate Portrait Mastery Bundle lists this "
+                "19-brush skin set alongside 43 line-art and sketch brushes, 160 "
+                "hairstyle stamps and 30 glitter brushes (252+ assets across four kits). "
+                "Compare the contents with what you already own before choosing.")
+        if broad_library and broad_library["slug"] != f["slug"]:
+            broad_url = rel(depth, "products/" + broad_library["slug"] + "/")
+            broad_delta = broad_library["price"] - p.get("price", 0)
+            secondary_offer = (
+                f'<p class="up-alt muted">Prefer a broader library? Compare '
+                f'<a href="{broad_url}" data-dkp-event="upgrade_clicked" '
+                f'data-dkp-from-product-id="{esc(p["slug"])}" '
+                f'data-dkp-to-product-id="{esc(broad_library["slug"])}" '
+                f'data-dkp-price-delta="{broad_delta:.2f}">'
+                f'{esc(broad_library["name"])} · {esc(broad_library["priceText"])}</a>. '
+                'Review the listed contents and possible overlap before buying both.</p>\n      '
+            )
+    elif tier == "bundle":
         head_txt = "Already looking at a bundle?"
         body = (f"For a broader listed collection, compare the Master Library: "
                 f"{f.get('assets') or '2,000+ brushes'}. Ask the store to confirm "
@@ -1628,7 +1650,7 @@ def upgrade_panel(p, depth):
            data-dkp-event="upgrade_clicked" data-dkp-from-product-id="{esc(p['slug'])}"
            data-dkp-to-product-id="{esc(f['slug'])}" data-dkp-price-delta="{diff:.2f}">View Product</a>
       </div>
-      {trust_bridge(depth)}
+      {secondary_offer}{trust_bridge(depth)}
     </div>
   </div>
 </section>
